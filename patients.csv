@@ -1,0 +1,3 @@
+Patient_ID,Full_Name,Age,Gender,Phone,Address,Date_of_Visit,Doctor,Disease,Prescription,Payment_Status,Remarks
+P001,Rahul Sharma,34,Male,9876543210,Ranchi,2026-06-01,Dr. Mehta,Fever,Paracetamol,Paid,Follow up after 3 days
+P003,gaurav,21,Male,7897896523,NEW DELHI,2026-06-02,DR KAPOOR,STOMACH INFECTION,FOLLOW UP 4 DAYS,Paid,

@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card form-card">
+    <h2>{{ action }} Patient Record</h2>
+
+    <form method="POST" class="patient-form">
+        <div class="grid">
+            <label>
+                Patient ID
+                <input type="text" name="Patient_ID" value="{{ patient.Patient_ID }}" readonly placeholder="Auto generated">
+            </label>
+
+            <label>
+                Full Name *
+                <input type="text" name="Full_Name" value="{{ patient.Full_Name }}" required>
+            </label>
+
+            <label>
+                Age *
+                <input type="number" name="Age" value="{{ patient.Age }}" min="1" max="120" required>
+            </label>
+
+            <label>
+                Gender
+                <select name="Gender">
+                    {% for gender in ['Male', 'Female', 'Other'] %}
+                    <option value="{{ gender }}" {% if patient.Gender == gender %}selected{% endif %}>{{ gender }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+
+            <label>
+                Phone Number *
+                <input type="text" name="Phone" value="{{ patient.Phone }}" maxlength="10" required>
+            </label>
+
+            <label>
+                Date of Visit *
+                <input type="date" name="Date_of_Visit" value="{{ patient.Date_of_Visit }}" required>
+            </label>
+
+            <label>
+                Doctor Assigned
+                <input type="text" name="Doctor" value="{{ patient.Doctor }}">
+            </label>
+
+            <label>
+                Payment Status
+                <select name="Payment_Status">
+                    {% for status in ['Paid', 'Pending', 'Partial'] %}
+                    <option value="{{ status }}" {% if patient.Payment_Status == status %}selected{% endif %}>{{ status }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+        </div>
+
+        <label>
+            Address
+            <textarea name="Address" rows="2">{{ patient.Address }}</textarea>
+        </label>
+
+        <label>
+            Disease / Problem
+            <textarea name="Disease" rows="2">{{ patient.Disease }}</textarea>
+        </label>
+
+        <label>
+            Prescription
+            <textarea name="Prescription" rows="3">{{ patient.Prescription }}</textarea>
+        </label>
+
+        <label>
+            Remarks
+            <textarea name="Remarks" rows="2">{{ patient.Remarks }}</textarea>
+        </label>
+
+        <div class="form-actions">
+            <button class="btn primary" type="submit">Save Record</button>
+            <a class="btn secondary" href="{{ url_for('index') }}">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}
